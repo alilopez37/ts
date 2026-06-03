@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS Fundamentals — Módulo 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="reading-progress"><div class="reading-progress-bar" id="progressBar"></div></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">☰</button>
+    <div class="header-center">
+      <span class="ts-badge">TS</span>
+      <span class="session-title">TypeScript — Ruta de Aprendizaje</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="progress-badge" id="progressCounter">Tema 1 / 25</span>
+    <button class="theme-toggle" id="themeToggle">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">Claro</span>
+    </button>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-body">
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-group-label">Inicio</div>
+      <a class="sidebar-item active" onclick="scrollToSection('view-intro')">
+        <span class="icon">🏠</span> Introducción
+        <span class="sidebar-badge done">✓</span>
+      </a>
+    </div>
+
+    <div class="module-header">
+      <div class="module-dot"></div> Módulo I — Básico
+    </div>
+    <a class="sidebar-item" onclick="scrollToSection('tema1')">
+      <span class="icon">1️⃣</span> Qué es TypeScript
+      <span class="sidebar-badge done">✓</span>
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('tema2')">
+      <span class="icon">2️⃣</span> Tipos básicos
+      <span class="sidebar-badge done">✓</span>
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('tema3')">
+      <span class="icon">3️⃣</span> Colecciones
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('tema3_5')">
+      <span class="icon">📚</span> Diccionarios
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('tema4')">
+      <span class="icon">4️⃣</span> Funciones
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('tema5')">
+      <span class="icon">5️⃣</span> Objetos
+    </a>
+
+    <div class="module-header">
+      <div class="module-dot cyan"></div> Módulo II — Intermedio
+    </div>
+    <a class="sidebar-item" onclick="scrollToSection('nivel2')">
+      <span class="icon">6️⃣</span> Tipos Personalizados
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('nivel2')">
+      <span class="icon">7️⃣</span> Unions e Intersecciones
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('nivel2')">
+      <span class="icon">8️⃣</span> Literales y Enums
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('nivel2')">
+      <span class="icon">9️⃣</span> Funciones Avanzadas
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('nivel2')">
+      <span class="icon">🔟</span> Módulos
+    </a>
+
+    <div class="module-header">
+      <div class="module-dot purple"></div> Módulo III — Estructuras
+    </div>
+    <a class="sidebar-item" onclick="scrollToSection('arch-clases')">
+      <span class="icon">🏗️</span> Clases: Blueprints
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('arch-interfaces')">
+      <span class="icon">📜</span> Interfaces: Contratos
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('arch-abstractas')">
+      <span class="icon">🏛️</span> Clases Abstractas
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('arch-matriz')">
+      <span class="icon">📊</span> Matriz Comparativa
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('arch-solid')">
+      <span class="icon">🏗️</span> Esquemas SOLID
+    </a>
+
+    <div class="module-header">
+      <div class="module-dot amber"></div> Módulo IV — Asincronía
+    </div>
+    <a class="sidebar-item" onclick="scrollToSection('async-bases')">
+      <span class="icon">🔗</span> Promesas y Callbacks
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('async-await')">
+      <span class="icon">⚡</span> Async / Await
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('async-concurrencia')">
+      <span class="icon">🚀</span> Concurrencia Avanzada
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('async-utility')">
+      <span class="icon">🛠️</span> Tipado Avanzado
+    </a>
+
+    <div class="module-header">
+      <div class="module-dot cyan"></div> Módulo V — Ecosistema Profesional
+    </div>
+    <a class="sidebar-item" onclick="scrollToSection('eco-zod')">
+      <span class="icon">🛡️</span> Validación con Zod
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('eco-di')">
+      <span class="icon">💉</span> Inyección (Inversify)
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('eco-orm')">
+      <span class="icon">💾</span> Persistencia (Prisma)
+    </a>
+    <a class="sidebar-item" onclick="scrollToSection('eco-http')">
+      <span class="icon">🌐</span> Servidores HTTP
+    </a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-group-label">Recursos</div>
+      <a class="sidebar-item" href="https://www.typescriptlang.org/docs/" target="_blank">
+        <span class="icon">📖</span> Docs Oficiales
+      </a>
+      <a class="sidebar-item" href="https://www.typescriptlang.org/play" target="_blank">
+        <span class="icon">🎮</span> TS Playground
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContent">
+    <div class="content-area" id="contentArea">
+
+      <!-- VIEW INTRO -->
+      <div id="view-intro" class="view active">
+        <h1>
+          Ruta de Aprendizaje<br>
+          <span class="ts-accent">Type</span><span class="cyan-accent">Script</span>
+        </h1>
+        <p class="subtitle">
+          De lo básico a lo avanzado — Una guía estructurada para dominar el superset de JavaScript
+          con tipado estático, herramientas modernas y patrones de arquitectura profesionales.
+        </p>
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <p><strong>Consejos clave:</strong> Practica todos los días · Construye proyectos reales · Lee la documentación oficial · Escribe código limpio.</p>
+        </div>
+      </div>
+
+      <!-- VIEW MODULO 1 -->
+      <div id="view-modulo1" class="view">
+        <!-- NIVEL 1 -->
+        <div id="nivel1"></div>
+        <div class="level-banner basic">
+          <span class="level-icon">🌱</span>
+          <div class="level-info">
+            <h3 style="color:var(--accent); font-size:1.05rem; margin-bottom:0.2rem;">Nivel 1 — Básico</h3>
+            <p>Fundamentos de TypeScript para empezar con bases sólidas.</p>
+          </div>
+          <span class="level-label basic">Básico</span>
+        </div>
+
+        <!-- TEMA 1 -->
+        <div id="tema1"></div>
+        <h2><span class="heading-prefix">#</span> Qué es TypeScript</h2>
+        <p>TypeScript es un <strong>superset de JavaScript</strong> con tipado estático desarrollado por Microsoft. Añade tipos opcionales, interfaces, enums y herramientas de análisis estático que detectan errores en tiempo de compilación, no en ejecución.</p>
+        
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num">01</div>
+            <div>
+              <div class="card-title">Introducción al lenguaje</div>
+              <div class="card-sub">Ventajas, entorno y configuración inicial</div>
+            </div>
+            <span class="when-tag">Para entender qué es TS</span>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots">
+                <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+              </div>
+              <span>hola.ts</span>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">let</span> <span class="n">mensaje</span>: <span class="t">string</span> = <span class="s">"Hola TS"</span>;
+<span class="n">console</span>.<span class="n">log</span>(<span class="n">mensaje</span>);</pre>
+          </div>
+          <div class="tags">
+            <span class="tag">superset</span>
+            <span class="tag">tipado estático</span>
+            <span class="tag">compilación</span>
+            <span class="tag">Microsoft</span>
+          </div>
+        </div>
+
+        <h3><span class="heading-prefix">##</span> Declaración de Variables</h3>
+        <p>En TypeScript, la creación de variables se gestiona bajo dos conceptos clave: la mutabilidad y el modo en que el compilador identifica el tipo de dato.</p>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num">C</div>
+              <div>
+                <div class="card-title">const (Constante)</div>
+                <div class="card-sub">Inmutable</div>
+              </div>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">Valores fijos que no cambian. No permite reasignación una vez definidos. Es la opción preferida para mantener el código predecible.</p>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num">L</div>
+              <div>
+                <div class="card-title">let (Variable)</div>
+                <div class="card-sub">Mutable</div>
+              </div>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">Valores que pueden cambiar o actualizarse durante la ejecución. Útil para contadores o valores calculados dinámicamente.</p>
+          </div>
+        </div>
+
+        <h4 style="margin: 1.5rem 0 0.5rem; color: var(--text);">Modos de Asignación de Tipos</h4>
+        
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num cyan">E</div>
+            <div>
+              <div class="card-title">Declaración Explícita</div>
+              <div class="card-sub">Anotación manual de tipos</div>
+            </div>
+          </div>
+          <p>El programador define manualmente el tipo de dato. Es ideal para documentación y asegurar contratos de datos estrictos en sistemas complejos.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">let</span> <span class="n">puntaje</span>: <span class="t">number</span> = <span class="m">10</span>;
+<span class="k">const</span> <span class="n">nombre</span>: <span class="t">string</span> = <span class="s">"Ana"</span>;</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num cyan">I</div>
+            <div>
+              <div class="card-title">Declaración por Inferencia</div>
+              <div class="card-sub">Deducción automática de tipos</div>
+            </div>
+          </div>
+          <p>TypeScript deduce el tipo basándose en el valor asignado. Proporciona un código más limpio y legible sin perder la seguridad del tipado estático.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">let</span> <span class="n">usuario</span> = <span class="s">"Alex"</span>; <span class="c">// TS infiere tipo string</span>
+<span class="k">const</span> <span class="n">esValido</span> = <span class="k">true</span>; <span class="c">// TS infiere tipo boolean</span></pre>
+          </div>
+        </div>
+
+        <!-- TEMA 2 -->
+        <div id="tema2"></div>
+        <h2><span class="heading-prefix">#</span> Tipos Básicos</h2>
+        <p>A continuación se presentan los tipos de datos fundamentales en el ecosistema de TypeScript:</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Ejemplo</th>
+                <th>Usos Principales</th>
+                <th>Tamaño / Estructura</th>
+                <th>Consideraciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>number</code></td>
+                <td><code>42</code>, <code>-3.14</code></td>
+                <td>Cualquier valor numérico.</td>
+                <td>64-bit (IEEE 754)</td>
+                <td>Soporta binarios, octales y hexadecimales.</td>
+              </tr>
+              <tr>
+                <td><code>string</code></td>
+                <td><code>"Hola"</code></td>
+                <td>Cadenas de texto.</td>
+                <td>Dinámico (UTF-16)</td>
+                <td>Permite template literals con backticks.</td>
+              </tr>
+              <tr>
+                <td><code>boolean</code></td>
+                <td><code>true</code>, <code>false</code></td>
+                <td>Lógica condicional.</td>
+                <td>1 bit (lógico)</td>
+                <td>Solo admite valores verdadero o falso.</td>
+              </tr>
+              <tr>
+                <td><code>any</code></td>
+                <td><code>let x: any</code></td>
+                <td>Migraciones rápidas.</td>
+                <td>N/A</td>
+                <td><strong>Evitar su uso</strong>; desactiva el chequeo de tipos.</td>
+              </tr>
+              <tr>
+                <td><code>unknown</code></td>
+                <td><code>let x: unknown</code></td>
+                <td>API dinámicas seguras.</td>
+                <td>N/A</td>
+                <td>Obliga a realizar Type Guard antes de usarlo.</td>
+              </tr>
+              <tr>
+                <td><code>void</code></td>
+                <td><code>(): void</code></td>
+                <td>Retorno de funciones.</td>
+                <td>N/A</td>
+                <td>Indica que la función no devuelve nada.</td>
+              </tr>
+              <tr>
+                <td><code>never</code></td>
+                <td><code>throw Error()</code></td>
+                <td>Funciones que fallan.</td>
+                <td>N/A</td>
+                <td>Representa valores que nunca ocurren.</td>
+              </tr>
+              <tr>
+                <td><code>bigint</code></td>
+                <td><code>100n</code></td>
+                <td>Enteros muy grandes.</td>
+                <td>Arbitrario</td>
+                <td>Requiere ES2020 o superior.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout note">
+          <span class="callout-icon">ℹ️</span>
+          <p>Usa <code>unknown</code> en lugar de <code>any</code> cuando no conozcas el tipo pero quieras mantener seguridad. <code>any</code> desactiva el sistema de tipos completamente.</p>
+        </div>
+
+        <!-- TEMA 3 -->
+        <div id="tema3"></div>
+        <h2><span class="heading-prefix">#</span> Colecciones</h2>
+        <p>Las colecciones son estructuras de datos que nos permiten agrupar múltiples elementos bajo una sola unidad lógica. En TypeScript, podemos gestionar colecciones de forma estricta para asegurar que el contenido cumpla con el tipo esperado.</p>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num">A</div>
+              <div>
+                <div class="card-title">Arrays tipados</div>
+                <div class="card-sub">Colecciones homogéneas</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <span class="code-lang">TypeScript</span>
+              </div>
+              <pre><span class="k">let</span> <span class="n">nums</span>: <span class="t">number</span>[] = [<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>];
+<span class="k">let</span> <span class="n">strs</span>: <span class="t">Array</span>&lt;<span class="t">string</span>&gt; = [<span class="s">"a"</span>];</pre>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num">T</div>
+              <div>
+                <div class="card-title">Tuplas</div>
+                <div class="card-sub">Estructuras de tamaño fijo</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <span class="code-lang">TypeScript</span>
+              </div>
+              <pre><span class="k">let</span> <span class="n">tupla</span>: [<span class="t">string</span>, <span class="t">number</span>];
+<span class="n">tupla</span> = [<span class="s">"Ana"</span>, <span class="m">30</span>];</pre>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 2; margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num">S</div>
+              <div>
+                <div class="card-title">Sets (Conjuntos)</div>
+                <div class="card-sub">Colecciones de valores únicos</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <span class="code-lang">TypeScript</span>
+              </div>
+              <pre><span class="k">const</span> <span class="n">unicos</span> = <span class="k">new</span> <span class="t">Set</span>&lt;<span class="t">number</span>&gt;([<span class="m">1</span>, <span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>]);
+<span class="n">unicos</span>.<span class="n">add</span>(<span class="m">4</span>); <span class="c">// El conjunto solo tendrá {1, 2, 3, 4}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEMA 3.5 -->
+        <div id="tema3_5"></div>
+        <h2><span class="heading-prefix">#</span> Diccionarios</h2>
+        <p>Un diccionario es una estructura que asocia claves únicas con valores específicos, permitiendo búsquedas rápidas. En TypeScript, se pueden implementar de diversas formas según la flexibilidad que necesitemos.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num cyan">R</div>
+            <div>
+              <div class="card-title">Utility Type: Record&lt;K, V&gt;</div>
+              <div class="card-sub">La forma más moderna y limpia</div>
+            </div>
+          </div>
+          <p>Es la manera recomendada cuando sabemos que todas las llaves y valores seguirán el mismo patrón.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">type</span> <span class="t">Precios</span> = <span class="t">Record</span>&lt;<span class="t">string</span>, <span class="t">number</span>&gt;;
+
+<span class="k">const</span> <span class="n">tienda</span>: <span class="t">Precios</span> = {
+  <span class="s">"manzana"</span>: <span class="m">1.5</span>,
+  <span class="s">"pera"</span>: <span class="m">2.0</span>
+};</pre>
+          </div>
+        </div>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num cyan">[]</div>
+              <div>
+                <div class="card-title">Index Signatures</div>
+                <div class="card-sub">Flexibilidad en objetos</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span class="code-lang">TypeScript</span></div>
+              <pre><span class="k">interface</span> <span class="t">Dict</span> {
+  [<span class="n">key</span>: <span class="t">string</span>]: <span class="t">number</span>;
+}
+<span class="k">let</span> <span class="n">d</span>: <span class="t">Dict</span> = { <span class="s">"a"</span>: <span class="m">1</span> };</pre>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num cyan">M</div>
+              <div>
+                <div class="card-title">Objeto Map</div>
+                <div class="card-sub">Diccionarios nativos</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span class="code-lang">TypeScript</span></div>
+              <pre><span class="k">const</span> <span class="n">userMap</span> = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="t">number</span>, <span class="t">string</span>&gt;();
+<span class="n">userMap</span>.<span class="n">set</span>(<span class="m">1</span>, <span class="s">"Admin"</span>);
+<span class="n">console</span>.<span class="n">log</span>(<span class="n">userMap</span>.<span class="n">get</span>(<span class="m">1</span>));</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEMA 4 -->
+        <div id="tema4"></div>
+        <h2><span class="heading-prefix">#</span> Funciones</h2>
+        <p>En TypeScript, las funciones pueden tener tipos anotados tanto en sus parámetros como en su valor de retorno, lo que mejora la documentación y la detección de errores.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num">04</div>
+            <div>
+              <div class="card-title">Parámetros, tipos de retorno y opcionales</div>
+              <div class="card-sub">Para encapsular lógica reutilizable</div>
+            </div>
+            <span class="when-tag">Lógica reutilizable</span>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>funciones.ts</span>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">function</span> <span class="n">sumar</span>(<span class="n">a</span>: <span class="t">number</span>, <span class="n">b</span>: <span class="t">number</span>): <span class="t">number</span> {
+  <span class="k">return</span> <span class="n">a</span> + <span class="n">b</span>;
+}
+
+<span class="c">// Arrow function con parámetro opcional</span>
+<span class="k">const</span> <span class="n">saludar</span> = (<span class="n">nombre</span>: <span class="t">string</span>, <span class="n">edad</span>?: <span class="t">number</span>): <span class="t">string</span> => {
+  <span class="k">return</span> <span class="s">`Hola <span class="v">${nombre}</span>`</span>;
+};</pre>
+          </div>
+        </div>
+
+        <!-- TEMA 5 -->
+        <div id="tema5"></div>
+        <h2><span class="heading-prefix">#</span> Objetos</h2>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num">05</div>
+            <div>
+              <div class="card-title">Tipado de objetos, propiedades opcionales y readonly</div>
+              <div class="card-sub">Para modelar datos de entidades</div>
+            </div>
+            <span class="when-tag">Modelar entidades</span>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>objetos.ts</span>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">type</span> <span class="t">Usuario</span> = {
+  <span class="n">id</span>: <span class="t">number</span>;
+  <span class="n">nombre</span>: <span class="t">string</span>;
+  <span class="n">email</span>?: <span class="t">string</span>;         <span class="c">// opcional</span>
+  <span class="k">readonly</span> <span class="n">rol</span>: <span class="t">string</span>;  <span class="c">// inmutable</span>
+};</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW MODULO 2 -->
+      <div id="view-modulo2" class="view">
+        <!-- NIVEL 2 -->
+        <div id="nivel2"></div>
+        <div class="section-divider"><span>── Módulo II ──</span></div>
+        <div class="level-banner intermediate">
+          <span class="level-icon">🏔️</span>
+          <div class="level-info">
+            <h3 style="color:var(--cyan); font-size:1.05rem; margin-bottom:0.2rem;">Nivel 2 — Intermedio</h3>
+            <p>Profundiza en características clave del lenguaje.</p>
+          </div>
+          <span class="level-label intermediate">Intermedio</span>
+        </div>
+
+        <h2><span class="heading-prefix">##</span> Tipos Personalizados, Unions e Intersecciones</h2>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num cyan">06</div>
+              <div>
+                <div class="card-title">Type Aliases & Interfaces</div>
+                <div class="card-sub">Contratos claros</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span class="code-lang">TypeScript</span></div>
+              <pre><span class="k">type</span> <span class="t">ID</span> = <span class="t">string</span> | <span class="t">number</span>;
+<span class="k">interface</span> <span class="t">Usuario</span> {
+  <span class="n">id</span>: <span class="t">ID</span>;
+  <span class="n">nombre</span>: <span class="t">string</span>;
+}</pre>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num cyan">07</div>
+              <div>
+                <div class="card-title">Union | e Intersección &</div>
+                <div class="card-sub">Combinar tipos</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span class="code-lang">TypeScript</span></div>
+              <pre><span class="k">type</span> <span class="t">Estado</span> = <span class="s">"exito"</span> | <span class="s">"error"</span>;
+<span class="k">type</span> <span class="t">Admin</span> = <span class="t">Usuario</span> & {
+  <span class="n">permisos</span>: <span class="t">string</span>[];
+};</pre>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;"></div>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num cyan">08</div>
+              <div>
+                <div class="card-title">Literal Types & Enums</div>
+                <div class="card-sub">Valores fijos y más seguridad</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span class="code-lang">TypeScript</span></div>
+              <pre><span class="k">enum</span> <span class="t">Rol</span> {
+  <span class="n">Admin</span> = <span class="s">"admin"</span>,
+  <span class="n">User</span> = <span class="s">"user"</span>
+}
+<span class="k">const</span> <span class="n">saludo</span> = <span class="s">'hola'</span> <span class="k">as const</span>;</pre>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num cyan">09</div>
+              <div>
+                <div class="card-title">Genéricos</div>
+                <div class="card-sub">Funciones flexibles</div>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span class="code-lang">TypeScript</span></div>
+              <pre><span class="k">function</span> <span class="n">identidad</span>&lt;<span class="t">T</span>&gt;(<span class="n">valor</span>: <span class="t">T</span>): <span class="t">T</span> {
+  <span class="k">return</span> <span class="n">valor</span>;
+}
+<span class="n">identidad</span>&lt;<span class="t">string</span>&gt;(<span class="s">"hola"</span>);</pre>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num cyan">10</div>
+            <div>
+              <div class="card-title">Módulos — Import / Export</div>
+              <div class="card-sub">Para organizar código en archivos modulares</div>
+            </div>
+            <span class="when-tag">Organización modular</span>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>usuario.ts / app.ts</span>
+              <span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="c">// usuario.ts</span>
+<span class="k">export interface</span> <span class="t">Usuario</span> {}
+
+<span class="c">// app.ts</span>
+<span class="k">import</span> { <span class="t">Usuario</span> } <span class="k">from</span> <span class="s">'./usuario'</span>;</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW MODULO 3 -->
+      <div id="view-modulo3" class="view">
+        <h1>Contratos de Software: <span class="ts-accent">Interfaces</span> vs. <span class="purple">Clases Abstractas</span></h1>
+        <p class="subtitle">Dominando el desacoplamiento y los principios SOLID para construir APIs robustas en TypeScript.</p>
+
+        <div class="section-divider"><span>── Módulo III ──</span></div>
+        <div class="level-banner advanced">
+          <span class="level-icon">🏛️</span>
+          <div class="level-info">
+            <h3 style="color:var(--purple); font-size:1.05rem; margin-bottom:0.2rem;">Nivel 3 — Avanzado</h3>
+            <p>Arquitectura de software y abstracción de contratos.</p>
+          </div>
+          <span class="level-label advanced">Avanzado</span>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div id="contratos-foundations"></div>
+        <h2><span class="heading-prefix">1.</span> Fundamentos Teóricos y Arquitectónicos</h2>
+        <p>En el diseño de sistemas, un <strong>contrato</strong> define cómo interactúan los componentes sin que estos necesiten conocer los detalles de implementación del otro.</p>
+        
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num purple">I</div>
+              <div>
+                <div class="card-title">Interfaces</div>
+                <div class="card-sub">Tipado Estructural Puro</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;">Definen la "forma" que un objeto debe tener. Gracias al <strong>Structural Typing</strong>, TS se enfoca en los miembros que tiene el objeto, no en su origen. Importante: Sufren <strong>Type Erasure</strong>, desapareciendo totalmente al compilar a JS.</p>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num purple">A</div>
+              <div>
+                <div class="card-title">Clases Abstractas</div>
+                <div class="card-sub">Plano Híbrido (Blueprint)</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;">Actúan como base para otras clases pero no pueden instanciarse. A diferencia de las interfaces, <strong>existen en tiempo de ejecución</strong> como funciones constructoras, permitiendo compartir lógica real y métodos implementados.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Interfaces</th>
+                <th>Clases Abstractas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Herencia</strong></td>
+                <td>Implementación múltiple (puedes implementar varias)</td>
+                <td>Herencia única (solo puedes extender una)</td>
+              </tr>
+              <tr>
+                <td><strong>Tiempo de Ejecución</strong></td>
+                <td>No existen (desaparecen al compilar)</td>
+                <td>Existen como constructores de clase</td>
+              </tr>
+              <tr>
+                <td><strong>Lógica Compartida</strong></td>
+                <td>No pueden contener implementación</td>
+                <td>Pueden tener métodos concretos con lógica</td>
+              </tr>
+              <tr>
+                <td><strong>Modificadores de Acceso</strong></td>
+                <td>Solo miembros públicos implícitos</td>
+                <td>Soportan public, private y protected</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div id="contratos-clean"></div>
+        <h2><span class="heading-prefix">2.</span> Aplicación Práctica: Forzando Contratos</h2>
+        <p>Utilizamos interfaces para definir contratos de infraestructura y clases abstractas para reutilizar lógica de negocio común.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num purple">E1</div>
+            <div>
+              <div class="card-title">Escenario A: Interfaz de Repositorio (Inversión de Dependencias)</div>
+              <div class="card-sub">Contrato puro para desacoplar la persistencia</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span>IUserRepository.ts</span></div>
+            <pre><span class="k">interface</span> <span class="t">UserDTO</span> { <span class="n">id</span>: <span class="t">string</span>; <span class="n">email</span>: <span class="t">string</span>; }
+
+<span class="c">// Definimos el QUÉ, no el CÓMO</span>
+<span class="k">export interface</span> <span class="t">UserRepository</span> {
+  <span class="n">save</span>(<span class="n">user</span>: <span class="t">UserDTO</span>): <span class="t">Promise</span>&lt;<span class="t">void</span>&gt;;
+  <span class="n">findById</span>(<span class="n">id</span>: <span class="t">string</span>): <span class="t">Promise</span>&lt;<span class="t">UserDTO</span> | <span class="k">null</span>&gt;;
+}</pre>
+          </div>
+          <div class="callout note">
+            <span class="callout-icon">💡</span>
+            <p><strong>Tip de Rendimiento:</strong> Al usar interfaces para tus servicios, puedes intercambiar implementaciones (ej. de MongoDB a PostgreSQL) sin cambiar una sola línea de tu lógica de negocio.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num purple">E2</div>
+            <div>
+              <div class="card-title">Escenario B: Clase Abstracta para Notificaciones</div>
+              <div class="card-sub">Reutilizando lógica compartida (DRY)</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span>NotificationService.ts</span></div>
+            <pre><span class="k">abstract class</span> <span class="t">BaseNotificationService</span> {
+  <span class="c">// Método concreto: lógica común para todas las subclases</span>
+  <span class="k">protected</span> <span class="n">logAttempt</span>(<span class="n">target</span>: <span class="t">string</span>) {
+    <span class="n">console</span>.<span class="n">log</span>(<span class="s">`Enviando notificación a <span class="v">${target}</span>...`</span>);
+  }
+
+  <span class="c">// Método abstracto: forzamos a las subclases a implementarlo</span>
+  <span class="k">abstract</span> <span class="n">send</span>(<span class="n">message</span>: <span class="t">string</span>): <span class="t">Promise</span>&lt;<span class="t">boolean</span>&gt;;
+}</pre>
+          </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <h2><span class="heading-prefix">3.</span> Cuándo usar cada una (Guía Senior)</h2>
+        <div class="topic-grid">
+          <div class="card">
+            <h3 style="margin-top:0;"><span class="icon">🔗</span> Usa Interfaces cuando...</h3>
+            <ul style="font-size:0.85rem; color:var(--text2); margin-top:0.5rem;">
+              <li>Definas la <strong>forma de los datos</strong> (DTOs).</li>
+              <li>Establezcas <strong>contratos de API</strong> o infraestructura.</li>
+              <li>Necesites <strong>implementación múltiple</strong>.</li>
+              <li>Busques el <strong>mínimo impacto</strong> en el tamaño del bundle JS.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;"><span class="icon">🏗️</span> Usa Abstractas cuando...</h3>
+            <ul style="font-size:0.85rem; color:var(--text2); margin-top:0.5rem;">
+              <li>Quieras <strong>compartir código</strong> entre clases relacionadas.</li>
+              <li>Necesites usar <strong>modificadores de acceso</strong> (protected).</li>
+              <li>Busques implementar el patrón <strong>Template Method</strong>.</li>
+              <li>El componente deba existir en el <strong>runtime</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <h2><span class="heading-prefix">4.</span> Errores Comunes y Antipatrones</h2>
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num red">!</div>
+            <div>
+              <div class="card-title">Modificadores en Interfaces</div>
+              <div class="card-sub">Antipatrón: Intentar definir privacidad en un contrato puro</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;"><strong>Error:</strong> Las interfaces solo definen visibilidad pública. No puedes usar <code>private</code> o <code>protected</code>.</p>
+          <p style="font-size:0.85rem; color:var(--green);"><strong>Solución:</strong> Si necesitas control de acceso en la base, usa una Clase Abstracta.</p>
+        </div>
+
+        <div class="callout note">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Nota de Producción:</strong> Evita el antipatrón de crear Clases Abstractas que solo contienen firmas de métodos (sin lógica). En ese caso, una Interfaz es más eficiente y ligera.</p>
+        </div>
+
+        <!-- SECTION 5: CLASES Y HERENCIA -->
+        <div id="clases-herencia"></div>
+        <h2><span class="heading-prefix">5.</span> Clases y Herencia</h2>
+        <p>Las clases en TypeScript no solo actúan como plantillas para crear objetos, sino que introducen capacidades de <strong>encapsulamiento</strong> y <strong>jerarquía</strong> que permiten modelar el dominio de la aplicación con precisión.</p>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num purple">M</div>
+              <div>
+                <div class="card-title">Modificadores de Acceso</div>
+                <div class="card-sub">Controlando la visibilidad</div>
+              </div>
+            </div>
+            <ul style="font-size:0.85rem; color:var(--text2); margin-top:0.5rem;">
+              <li><strong>public:</strong> (Default) Accesible desde cualquier lugar.</li>
+              <li><strong>private:</strong> Solo accesible dentro de la clase que lo define.</li>
+              <li><strong>protected:</strong> Accesible dentro de la clase y por sus subclases.</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num purple">S</div>
+              <div>
+                <div class="card-title">Parameter Properties</div>
+                <div class="card-sub">Código más limpio</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;">TS permite declarar e inicializar miembros de clase directamente en los argumentos del constructor, reduciendo el código repetitivo (Boilerplate).</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.25rem;">
+          <div class="card-header">
+            <div class="topic-num purple">H</div>
+            <div>
+              <div class="card-title">Jerarquías con 'extends' y 'super'</div>
+              <div class="card-sub">Reutilización y especialización de lógica</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><span>ecommerce_model.ts</span><span class="code-lang">TypeScript</span></div>
+            <pre><span class="k">class</span> <span class="t">Product</span> {
+  <span class="c">// Inicialización automática en el constructor</span>
+  <span class="k">constructor</span>(
+    <span class="k">public</span> <span class="n">name</span>: <span class="t">string</span>,
+    <span class="k">protected</span> <span class="n">price</span>: <span class="t">number</span>
+  ) {}
+
+  <span class="k">public</span> <span class="n">getDetails</span>(): <span class="t">string</span> {
+    <span class="k">return</span> <span class="s">`<span class="v">${this.name}</span> cuesta $<span class="v">${this.price}</span>`</span>;
+  }
+}
+
+<span class="k">class</span> <span class="t">DigitalProduct</span> <span class="k">extends</span> <span class="t">Product</span> {
+  <span class="k">constructor</span>(<span class="n">name</span>: <span class="t">string</span>, <span class="n">price</span>: <span class="t">number</span>, <span class="k">private</span> <span class="n">fileSize</span>: <span class="t">number</span>) {
+    <span class="k">super</span>(<span class="n">name</span>, <span class="n">price</span>); <span class="c">// Llama al constructor base</span>
+  }
+
+  <span class="c">// Sobrescritura de métodos (Method Overriding)</span>
+  <span class="k">public override</span> <span class="n">getDetails</span>(): <span class="t">string</span> {
+    <span class="k">return</span> <span class="s">`<span class="v">${super.getDetails()}</span> [Size: <span class="v">${this.fileSize}</span>MB]`</span>;
+  }
+}</pre>
+          </div>
+          <div class="callout tip">
+            <span class="callout-icon">💡</span>
+            <p><strong>Tip Pro:</strong> Usa el modificador <code>readonly</code> para propiedades que solo deben asignarse en el constructor y no cambiar nunca, mejorando la inmutabilidad de tus objetos.</p>
+          </div>
+        </div>
+
+        <!-- REST OF MODULE 3 -->
+        <div id="nivel3_gen"></div>
+        <h2><span class="heading-prefix">🔬</span> Genéricos Avanzados</h2>
+        <!-- ... existing generic content or simplified placeholder ... -->
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num purple">G</div>
+              <div>
+                <div class="card-title">Constraints e Inferencia</div>
+                <div class="card-sub">Limitando la flexibilidad</div>
+              </div>
+            </div>
+            <div class="code-block"><pre><span class="k">function</span> <span class="n">getId</span>&lt;<span class="t">T</span> <span class="k">extends</span> { <span class="n">id</span>: <span class="t">any</span> }&gt;(<span class="n">item</span>: <span class="t">T</span>) { <span class="k">return</span> <span class="n">item</span>.<span class="n">id</span>; }</pre></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW MODULO 2B -->
+      <div id="view-modulo2b" class="view">
+        <h1>Modelado de Estructuras: <span class="ts-accent">Clases</span>, <span class="purple">Interfaces</span> y <span class="amber">Abstractas</span></h1>
+        <p class="subtitle">Comprendiendo el comportamiento en tiempo de compilación frente a ejecución para arquitecturas escalables.</p>
+
+        <div class="section-divider"><span>── Módulo III ──</span></div>
+        <div class="level-banner advanced">
+          <span class="level-icon">🏛️</span>
+          <div class="level-info">
+            <h3 style="color:var(--purple); font-size:1.05rem; margin-bottom:0.2rem;">Nivel 3 — Arquitecto de Estructuras</h3>
+            <p>Planos, contratos y comportamientos híbridos.</p>
+          </div>
+          <span class="level-label advanced">Avanzado</span>
+        </div>
+
+        <!-- 1. CLASES -->
+        <div id="arch-clases"></div>
+        <h2><span class="heading-prefix">1.</span> Clases: Planos de Construcción Estructural</h2>
+        <p>En TypeScript, las clases extienden ES6 con tipado estricto. Bajo el capó, JavaScript gestiona la instanciación mediante prototipos, mientras que TS asegura que los contratos se cumplan antes de la ejecución.</p>
+        
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num purple">01</div>
+            <div>
+              <div class="card-title">Características de Clase Modernas</div>
+              <div class="card-sub">Access Modifiers, Parameter Properties y Statics</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><span>user_account.ts</span><span class="code-lang">TypeScript 2026</span></div>
+            <pre><span class="k">class</span> <span class="t">UserAccount</span> {
+  <span class="k">static readonly</span> <span class="n">MIN_BALANCE</span> = <span class="m">100</span>;
+
+  <span class="c">// Parameter Properties: Declaración e inicialización directa</span>
+  <span class="k">constructor</span>(
+    <span class="k">public readonly</span> <span class="n">id</span>: <span class="t">string</span>,
+    <span class="k">private</span> <span class="n">balance</span>: <span class="t">number</span>,
+    <span class="k">protected</span> <span class="n">owner</span>: <span class="t">string</span>
+  ) {}
+
+  <span class="k">public</span> <span class="n">deposit</span>(<span class="n">amount</span>: <span class="t">number</span>): <span class="t">void</span> {
+    <span class="v">this</span>.<span class="n">balance</span> += <span class="n">amount</span>;
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <p><strong>Consejo de Arquitectura:</strong> Utiliza <code>Parameter Properties</code> para mantener tus constructores limpios y evitar el código repetitivo de asignación manual.</p>
+        </div>
+
+        <!-- 2. INTERFACES -->
+        <div id="arch-interfaces"></div>
+        <h2><span class="heading-prefix">2.</span> Interfaces: Los Contratos Puros</h2>
+        <p>Las interfaces definen el "contrato" de un objeto mediante <strong>Structural Typing</strong>. A diferencia de las clases, son puramente estructurales.</p>
+
+        <div class="callout note">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Impacto en el Bundle:</strong> Debido al <em>Type Erasure</em>, las interfaces desaparecen totalmente al compilar. Esto garantiza que no haya sobrecarga de peso en el bundle final.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num purple">02</div>
+            <div>
+              <div class="card-title">Tipado Estructural Avanzado</div>
+              <div class="card-sub">Propiedades opcionales, readonly e Index Signatures</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><span>api_response.interface.ts</span><span class="code-lang">TypeScript 2026</span></div>
+            <pre><span class="k">interface</span> <span class="t">ApiResponse</span>&lt;<span class="t">T</span>&gt; {
+  <span class="k">readonly</span> <span class="n">requestId</span>: <span class="t">string</span>;
+  <span class="n">status</span>: <span class="t">number</span>;
+  <span class="n">data</span>: <span class="t">T</span>;
+  <span class="n">errorMessage</span>?: <span class="t">string</span>; <span class="c">// Opcional</span>
+  [<span class="n">key</span>: <span class="t">string</span>]: <span class="t">any</span>; <span class="c">// Index Signature</span>
+}</pre>
+          </div>
+        </div>
+
+        <!-- 3. ABSTRACTAS -->
+        <div id="arch-abstractas"></div>
+        <h2><span class="heading-prefix">3.</span> Clases Abstractas: El Eslabón Híbrido</h2>
+        <p>Las clases abstractas son planos que no pueden instanciarse directamente. Permiten definir una base común con lógica compartida y métodos obligatorios para las subclases.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num purple">03</div>
+            <div>
+              <div class="card-title">Manejadores de Datos</div>
+              <div class="card-sub">Métodos concretos vs abstractos</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><span>database.connector.ts</span><span class="code-lang">TypeScript 2026</span></div>
+            <pre><span class="k">abstract class</span> <span class="t">BaseDatabaseConnector</span> {
+  <span class="c">// Método concreto: Lógica compartida</span>
+  <span class="k">protected</span> <span class="n">logConnection</span>(<span class="n">db</span>: <span class="t">string</span>) {
+    <span class="n">console</span>.<span class="n">log</span>(<span class="s">`Conectando a: <span class="v">${db}</span>`</span>);
+  }
+
+  <span class="c">// Método abstracto: Implementación forzada</span>
+  <span class="k">abstract</span> <span class="n">connect</span>(): <span class="t">Promise</span>&lt;<span class="t">void</span>&gt;;
+}</pre>
+          </div>
+        </div>
+
+        <!-- 4. MATRIZ -->
+        <div id="arch-matriz"></div>
+        <h2><span class="heading-prefix">4.</span> Matriz Comparativa Definitiva</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Clases</th>
+                <th>Interfaces</th>
+                <th>Abstractas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Runtime Presence</strong></td><td>Sí (Completa)</td><td>No (0 bytes)</td><td>Sí (Blueprint)</td></tr>
+              <tr><td><strong>Herencia Múltiple</strong></td><td>No</td><td>Sí</td><td>No</td></tr>
+              <tr><td><strong>Lógica de Métodos</strong></td><td>Sí</td><td>No</td><td>Híbrida</td></tr>
+              <tr><td><strong>Modificadores Acceso</strong></td><td>Sí</td><td>No</td><td>Sí</td></tr>
+              <tr><td><strong>Instanciable</strong></td><td>Sí</td><td>No</td><td>No</td></tr>
+              <tr><td><strong>Caso de Uso</strong></td><td>Objetos de dominio</td><td>Contratos de datos</td><td>Plantillas base</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. SOLID -->
+        <div id="arch-solid"></div>
+        <h2><span class="heading-prefix">5.</span> Esquemas de Arquitectura (SOLID)</h2>
+        <p>Integración armónica de estructuras para aplicar la <strong>Inversión de Dependencias</strong> en flujos de Arquitectura Limpia.</p>
+
+        <div class="card">
+          <div class="code-block">
+            <div class="code-header"><span>logger_system.ts</span><span class="code-lang">TypeScript 2026</span></div>
+            <pre><span class="c">// 1. Interfaz: Contrato de repositorio</span>
+<span class="k">interface</span> <span class="t">ILogger</span> { <span class="n">log</span>(<span class="n">message</span>: <span class="t">string</span>): <span class="t">void</span>; }
+
+<span class="c">// 2. Clase Abstracta: Plantilla base</span>
+<span class="k">abstract class</span> <span class="t">BaseFileLogger</span> <span class="k">implements</span> <span class="t">ILogger</span> {
+  <span class="k">protected</span> <span class="n">format</span>(<span class="n">m</span>: <span class="t">string</span>) { <span class="k">return</span> <span class="s">`[LOG] <span class="v">${m}</span>`</span>; }
+  <span class="k">abstract</span> <span class="n">log</span>(<span class="n">message</span>: <span class="t">string</span>): <span class="t">void</span>;
+}
+
+<span class="c">// 3. Clase Concreta: Implementación de producción</span>
+<span class="k">class</span> <span class="t">CloudLogger</span> <span class="k">extends</span> <span class="t">BaseFileLogger</span> {
+  <span class="k">public</span> <span class="n">log</span>(<span class="n">message</span>: <span class="t">string</span>): <span class="t">void</span> {
+    <span class="n">console</span>.<span class="n">log</span>(<span class="v">this</span>.<span class="n">format</span>(<span class="n">message</span>) + <span class="s">" -> Sent to Cloud"</span>);
+  }
+}
+
+<span class="k">const</span> <span class="n">logger</span> = <span class="k">new</span> <span class="t">CloudLogger</span>();
+<span class="n">logger</span>.<span class="n">log</span>(<span class="s">"System started"</span>);</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW MODULO 4 -->
+      <div id="view-modulo4" class="view">
+        <h1>Gestión de Asincronía en <span class="ts-accent">TypeScript Moderno</span> (Módulo IV)</h1>
+        <p class="subtitle">Dominio de flujos no bloqueantes, concurrencia de alto rendimiento y tipado estricto de promesas.</p>
+
+        <div class="section-divider"><span>── Módulo IV ──</span></div>
+        <div class="level-banner expert">
+          <span class="level-icon">⏳</span>
+          <div class="level-info">
+            <h3 style="color:var(--amber); font-size:1.05rem; margin-bottom:0.2rem;">Nivel 4 — Especialista en Asincronía</h3>
+            <p>Patrones avanzados para la gestión de I/O y flujos de datos asíncronos.</p>
+          </div>
+          <span class="level-label expert">Senior</span>
+        </div>
+
+        <!-- SUBMENU 1 -->
+        <div id="async-bases"></div>
+        <h2><span class="heading-prefix">#</span> Tipado de Promesas y Callbacks</h2>
+        <p>La base de la asincronía en entornos como Node.js y el navegador es el <strong>Event Loop</strong>. TypeScript eleva este concepto permitiendo definir contratos estrictos para lo que sucede "en el futuro".</p>
+        
+        <div class="callout note">
+          <span class="callout-icon">💡</span>
+          <p><strong>Event Loop:</strong> JavaScript es monohilo. Las operaciones I/O se delegan al sistema operativo o al navegador, y los resultados vuelven a través de una cola de tareas, evitando el bloqueo del hilo principal.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num amber">01</div>
+            <div>
+              <div class="card-title">Promesas Genéricas: Promise&lt;T&gt;</div>
+              <div class="card-sub">Definiendo el futuro de los datos</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>api_client.ts</span><span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">interface</span> <span class="t">ApiResponse</span> {
+  <span class="n">id</span>: <span class="t">string</span>;
+  <span class="n">data</span>: <span class="t">unknown</span>;
+}
+
+<span class="c">// Tipado explícito de la Promesa</span>
+<span class="k">const</span> <span class="n">fetchData</span> = (<span class="n">url</span>: <span class="t">string</span>): <span class="t">Promise</span>&lt;<span class="t">ApiResponse</span>&gt; => {
+  <span class="k">return</span> <span class="k">new</span> <span class="t">Promise</span>((<span class="n">resolve</span>, <span class="n">reject</span>) => {
+    <span class="c">// Simulación de latencia</span>
+    <span class="n">setTimeout</span>(() => {
+      <span class="k">if</span> (<span class="n">url</span>) <span class="n">resolve</span>({ <span class="n">id</span>: <span class="s">"1"</span>, <span class="n">data</span>: {} });
+      <span class="k">else</span> <span class="n">reject</span>(<span class="k">new</span> <span class="t">Error</span>(<span class="s">"URL inválida"</span>));
+    }, <span class="m">1000</span>);
+  });
+};</pre>
+          </div>
+        </div>
+
+        <!-- SUBMENU 2 -->
+        <div id="async-await"></div>
+        <h2><span class="heading-prefix">#</span> Async / Await y Control de Flujo Seguro</h2>
+        <p>El azúcar sintáctico <code>async/await</code> permite escribir código asíncrono con una estructura mental secuencial, eliminando el "Callback Hell" y facilitando el manejo de errores con bloques estándar.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num amber">02</div>
+            <div>
+              <div class="card-title">Manejo de Errores Estructurado</div>
+              <div class="card-sub">Try/Catch y flujos secuenciales</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>process_service.ts</span><span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">async function</span> <span class="n">getUserWorkflow</span>(<span class="n">userId</span>: <span class="t">number</span>) {
+  <span class="k">try</span> {
+    <span class="c">// Inferencia automática: 'user' será de tipo User</span>
+    <span class="k">const</span> <span class="n">user</span> = <span class="k">await</span> <span class="n">userService</span>.<span class="n">getById</span>(<span class="n">userId</span>);
+    
+    <span class="c">// Ejecución secuencial dependiente</span>
+    <span class="k">const</span> <span class="n">log</span> = <span class="k">await</span> <span class="n">logger</span>.<span class="n">info</span>(<span class="s">`Acceso de: <span class="v">${user.name}</span>`</span>);
+    <span class="k">return</span> { <span class="n">user</span>, <span class="n">log</span> };
+  } <span class="k">catch</span> (<span class="n">error</span>) {
+    <span class="c">// En TS 2026, 'error' es unknown por defecto para mayor seguridad</span>
+    <span class="k">if</span> (<span class="n">error</span> <span class="k">instanceof</span> <span class="t">Error</span>) <span class="n">console</span>.<span class="n">error</span>(<span class="n">error</span>.<span class="n">message</span>);
+    <span class="k">throw</span> <span class="n">error</span>;
+  }
+}</pre>
+          </div>
+          <div class="callout note">
+             <span class="callout-icon">⚠️</span>
+             <p><strong>Peligro de Bloqueo:</strong> Evita usar await dentro de bucles <code>for</code> si las tareas no dependen entre sí. Esto serializa la ejecución y degrada el rendimiento drásticamente.</p>
+          </div>
+        </div>
+
+        <!-- SUBMENU 3 -->
+        <div id="async-concurrencia"></div>
+        <h2><span class="heading-prefix">#</span> Concurrencia Avanzada</h2>
+        <p>Para aplicaciones de alto rendimiento, es vital paralelizar tareas I/O independientes utilizando combinadores de promesas.</p>
+
+        <div class="topic-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num amber">P</div>
+              <div>
+                <div class="card-title">Promise.all</div>
+                <div class="card-sub">Todo o nada</div>
+              </div>
+            </div>
+            <p style="font-size:0.8rem;">Falla inmediatamente si alguna promesa es rechazada. Ideal para operaciones atómicas.</p>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="topic-num amber">S</div>
+              <div>
+                <div class="card-title">Promise.allSettled</div>
+                <div class="card-sub">Resiliencia total</div>
+              </div>
+            </div>
+            <p style="font-size:0.8rem;">Espera a que todas terminen, sin importar el resultado. Retorna el estado detallado.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.25rem;">
+          <div class="card-header">
+            <div class="topic-num amber">03</div>
+            <div>
+              <div class="card-title">Implementación de Microservicios en Paralelo</div>
+              <div class="card-sub">Uso de Type Guards con allSettled</div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>microservices.ts</span><span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">async function</span> <span class="n">syncData</span>() {
+  <span class="k">const</span> <span class="n">requests</span> = [<span class="n">getAuth</span>(), <span class="n">getInventory</span>(), <span class="n">getMetrics</span>()];
+  <span class="k">const</span> <span class="n">results</span> = <span class="k">await</span> <span class="t">Promise</span>.<span class="n">allSettled</span>(<span class="n">requests</span>);
+
+  <span class="c">// Filtrado seguro con Type Guard</span>
+  <span class="k">const</span> <span class="n">successful</span> = <span class="n">results</span>
+    .<span class="n">filter</span>((<span class="n">r</span>): <span class="n">r</span> <span class="k">is</span> <span class="t">PromiseFulfilledResult</span>&lt;<span class="t">any</span>&gt; => <span class="n">r</span>.<span class="n">status</span> === <span class="s">'fulfilled'</span>)
+    .<span class="n">map</span>(<span class="n">r</span> => <span class="n">r</span>.<span class="n">value</span>);
+
+  <span class="n">console</span>.<span class="n">log</span>(<span class="s">`Sincronizados <span class="v">${successful.length}</span> servicios.`</span>);
+}</pre>
+          </div>
+        </div>
+
+        <!-- SUBMENU 4 -->
+        <div id="async-utility"></div>
+        <h2><span class="heading-prefix">#</span> Tipado Avanzado en Operaciones Asíncronas</h2>
+        <p>En arquitecturas complejas, a menudo necesitamos extraer el tipo "envuelto" dentro de una promesa o de múltiples niveles de asincronía.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="topic-num amber">04</div>
+            <div>
+              <div class="card-title">Utility Type: Awaited&lt;T&gt;</div>
+              <div class="card-sub">Desempaquetado recursivo de tipos</div>
+            </div>
+          </div>
+          <p>Este tipo de utilidad es fundamental para APIs externas donde el retorno está profundamente anidado en promesas.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>utility_types.ts</span><span class="code-lang">TypeScript</span>
+            </div>
+            <pre><span class="k">type</span> <span class="t">ComplexResponse</span> = <span class="t">Promise</span>&lt;<span class="t">Promise</span>&lt;{ <span class="n">data</span>: <span class="t">string</span>[] }&gt;&gt;;
+
+<span class="c">// Extrae automáticamente { data: string[] }</span>
+<span class="k">type</span> <span class="t">Unwrapped</span> = <span class="t">Awaited</span>&lt;<span class="t">ComplexResponse</span>&gt;;
+
+<span class="k">async function</span> <span class="n">processRaw</span>(<span class="n">apiCall</span>: <span class="t">ComplexResponse</span>) {
+  <span class="k">const</span> <span class="n">result</span>: <span class="t">Unwrapped</span> = <span class="k">await</span> (<span class="k">await</span> <span class="n">apiCall</span>);
+  <span class="c">// Ahora tenemos acceso seguro a result.data</span>
+  <span class="k">return</span> <span class="n">result</span>.<span class="n">data</span>.<span class="n">map</span>(<span class="n">s</span> => <span class="n">s</span>.<span class="n">toUpperCase</span>());
+}</pre>
+          </div>
+        </div>
+
+        <div class="callout note">
+          <span class="callout-icon">💡</span>
+          <p><strong>Tip de Rendimiento:</strong> Usa <code>Promise.race</code> para implementar timeouts en llamadas a red. Si la API no responde en X ms, la carrera termina con un error controlado, liberando recursos.</p>
+        </div>
+
+        <div class="section-divider" style="margin-top:3rem;"><span>── Herramientas de Asincronía ──</span></div>
+        <div class="resource-bar">
+          <span class="resource-pill amber">🧪 AbortController</span>
+          <span class="resource-pill amber">⚡ Web Workers</span>
+          <span class="resource-pill amber">🔗 RxJS Observables</span>
+          <span class="resource-pill amber">📦 TanStack Query</span>
+        </div>
+      </div>
+
+      <!-- VIEW MODULO 5 (was 6) -->
+      <div id="view-modulo5" class="view">
+        <h1>Ecosistema Profesional: <span class="ts-accent">APIs RESTful</span> de Alto Nivel (Módulo V)</h1>
+        <p class="subtitle">Selección e implementación de librerías críticas bajo patrones de Arquitectura Limpia y escalabilidad empresarial.</p>
+
+        <div class="section-divider"><span>── Módulo V ──</span></div>
+        <div class="level-banner expert">
+          <span class="level-icon">🚀</span>
+          <div class="level-info">
+            <h3 style="color:var(--cyan); font-size:1.05rem; margin-bottom:0.2rem;">Nivel 5 — Full-Stack Architect</h3>
+            <p>Integración de librerías profesionales y diseño de fronteras tecnológicas.</p>
+          </div>
+          <span class="level-label intermediate" style="background: rgba(57,208,216,0.15); color: var(--cyan);">Professional</span>
+        </div>
+
+        <!-- SUBMENU 1 -->
+        <div id="eco-zod"></div>
+        <h2><span class="heading-prefix">1.</span> Validación en la Frontera (Zod)</h2>
+        <p>En TypeScript, los tipos solo existen en compilación. Al recibir datos externos (JSON), necesitamos asegurar la integridad en <strong>tiempo de ejecución</strong>.</p>
+        
+        <div class="card">
+          <div class="card-header"><div class="topic-num cyan">Z</div><div class="card-title">Runtime Validation & Type Inference</div></div>
+          <p>Zod permite definir esquemas que validan la entrada y, simultáneamente, generan el tipo de TypeScript correspondiente, eliminando la duplicación de código.</p>
+          <div class="code-block">
+            <div class="code-header"><span>product.schema.ts</span><span class="code-lang">TypeScript</span></div>
+            <pre><span class="k">import</span> { <span class="n">z</span> } <span class="k">from</span> <span class="s">'zod'</span>;
+
+<span class="k">export const</span> <span class="n">CreateProductSchema</span> = <span class="n">z</span>.<span class="n">object</span>({
+  <span class="n">name</span>: <span class="n">z</span>.<span class="t">string</span>().<span class="n">min</span>(<span class="m">3</span>).<span class="n">max</span>(<span class="m">255</span>),
+  <span class="n">price</span>: <span class="n">z</span>.<span class="t">number</span>().<span class="n">positive</span>(),
+  <span class="n">contactEmail</span>: <span class="n">z</span>.<span class="t">string</span>().<span class="n">email</span>()
+});
+
+<span class="c">// Extracción automática del tipo (DRY)</span>
+<span class="k">export type</span> <span class="t">CreateProductDTO</span> = <span class="n">z</span>.<span class="n">infer</span>&lt;<span class="k">typeof</span> <span class="n">CreateProductSchema</span>&gt;;</pre>
+          </div>
+        </div>
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Peligro en Producción:</strong> Confiar ciegamente en el casting <code>as MyType</code> para datos que vienen de un <code>req.body</code>. Si el JSON es inválido, tu lógica de negocio fallará en puntos impredecibles.</p>
+        </div>
+
+        <!-- SUBMENU 2 -->
+        <div id="eco-di"></div>
+        <h2><span class="heading-prefix">2.</span> Inyección de Dependencias (InversifyJS)</h2>
+        <p>El uso de <code>new</code> acopla tus servicios a implementaciones concretas. Un contenedor DI permite inyectar abstracciones, facilitando el testing y el cumplimiento del principio de Inversión de Dependencias.</p>
+
+        <div class="card">
+          <div class="card-header"><div class="topic-num cyan">DI</div><div class="card-title">Desacoplamiento Empresarial</div></div>
+          <div class="code-block">
+            <div class="code-header"><span>di.container.ts</span><span class="code-lang">TypeScript</span></div>
+            <pre><span class="k">import</span> { <span class="n">Container</span>, <span class="n">injectable</span>, <span class="n">inject</span> } <span class="k">from</span> <span class="s">'inversify'</span>;
+
+<span class="k">const</span> <span class="n">TYPES</span> = { <span class="n">UserService</span>: <span class="t">Symbol</span>.<span class="n">for</span>(<span class="s">"UserService"</span>) };
+
+<span class="n">@injectable</span>()
+<span class="k">class</span> <span class="t">UserController</span> {
+  <span class="k">constructor</span>(<span class="n">@inject</span>(<span class="n">TYPES</span>.<span class="n">UserService</span>) <span class="k">private</span> <span class="n">service</span>: <span class="t">IUserService</span>) {}
+}
+
+<span class="k">const</span> <span class="n">container</span> = <span class="k">new</span> <span class="t">Container</span>();
+<span class="n">container</span>.<span class="n">bind</span>&lt;<span class="t">IUserService</span>&gt;(<span class="n">TYPES</span>.<span class="n">UserService</span>).<span class="n">to</span>(<span class="t">UserServiceImpl</span>);</pre>
+          </div>
+        </div>
+        <div class="callout note">
+          <span class="callout-icon">💡</span>
+          <p><strong>Tip de Arquitectura:</strong> Tu Capa de Dominio (Entidades y Casos de Uso) debe ser "ignorante" de la librería de DI. Usa interfaces puras y deja que la Capa de Infraestructura configure el contenedor.</p>
+        </div>
+
+        <!-- SUBMENU 3 -->
+        <div id="eco-orm"></div>
+        <h2><span class="heading-prefix">3.</span> Persistencia Profesional (Prisma)</h2>
+        <p>Un ORM moderno actúa como un **Data Mapper**, permitiendo que la base de datos sea un detalle de implementación que no contamine tus entidades de negocio.</p>
+
+        <div class="card">
+          <div class="card-header"><div class="topic-num cyan">DB</div><div class="card-title">Repositorios Tipados</div></div>
+          <div class="code-block">
+            <div class="code-header"><span>user.repository.ts</span><span class="code-lang">TypeScript</span></div>
+            <pre><span class="k">class</span> <span class="t">PrismaUserRepository</span> <span class="k">implements</span> <span class="t">UserRepository</span> {
+  <span class="k">constructor</span>(<span class="k">private</span> <span class="n">prisma</span>: <span class="t">PrismaClient</span>) {}
+
+  <span class="k">async</span> <span class="n">getById</span>(<span class="n">id</span>: <span class="t">string</span>): <span class="t">Promise</span>&lt;<span class="t">User</span>&gt; {
+    <span class="k">const</span> <span class="n">raw</span> = <span class="k">await</span> <span class="v">this</span>.<span class="n">prisma</span>.<span class="n">user</span>.<span class="n">findUnique</span>({ <span class="n">where</span>: { <span class="n">id</span> } });
+    <span class="k">if</span> (!<span class="n">raw</span>) <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">"Not found"</span>);
+    
+    <span class="c">// Mapeo de modelo DB a Entidad de Dominio</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="t">User</span>(<span class="n">raw</span>.<span class="n">email</span>, <span class="n">raw</span>.<span class="n">name</span>);
+  }
+}</pre>
+          </div>
+        </div>
+
+        <!-- SUBMENU 4 -->
+        <div id="eco-http"></div>
+        <h2><span class="heading-prefix">4.</span> Servidores HTTP Desacoplados</h2>
+        <p>El servidor HTTP (Express o Fastify) es un **Adaptador de Entrada**. Su única responsabilidad es recibir el tráfico, validarlo y delegar la ejecución a los Casos de Uso.</p>
+
+        <div class="card">
+          <div class="card-header"><div class="topic-num cyan">HTTP</div><div class="card-title">Controladores y Middlewares</div></div>
+          <div class="code-block">
+            <div class="code-header"><span>product.controller.ts</span><span class="code-lang">TypeScript</span></div>
+            <pre><span class="k">export const</span> <span class="n">createProductController</span> = <span class="k">async</span> (<span class="n">req</span>, <span class="n">res</span>, <span class="n">next</span>) => {
+  <span class="k">try</span> {
+    <span class="c">// 1. Validar frontera</span>
+    <span class="k">const</span> <span class="n">data</span> = <span class="n">CreateProductSchema</span>.<span class="n">parse</span>(<span class="n">req</span>.<span class="n">body</span>);
+    
+    <span class="c">// 2. Invocar Caso de Uso (Inyectado)</span>
+    <span class="k">const</span> <span class="n">product</span> = <span class="k">await</span> <span class="n">container</span>.<span class="n">get</span>(<span class="n">CreateProductUseCase</span>).<span class="n">execute</span>(<span class="n">data</span>);
+    
+    <span class="c">// 3. Respuesta estandarizada</span>
+    <span class="k">return</span> <span class="n">res</span>.<span class="n">status</span>(<span class="m">201</span>).<span class="n">json</span>(<span class="n">product</span>);
+  } <span class="k">catch</span> (<span class="n">err</span>) {
+    <span class="n">next</span>(<span class="n">err</span>); <span class="c">// Delegar a Global Error Handler</span>
+  }
+};</pre>
+          </div>
+        </div>
+
+        <div class="section-divider" style="margin-top:2rem;"><span>── Herramientas del Ecosistema ──</span></div>
+        <div class="resource-bar">
+          <span class="resource-pill blue">🛡️ Zod / Valibot</span>
+          <span class="resource-pill purple">💉 Inversify / TSyringe</span>
+          <span class="resource-pill green">💾 Prisma / Drizzle</span>
+          <span class="resource-pill blue">⚡ Fastify / Hono</span>
+          <span class="resource-pill purple">🧪 Vitest / Jest</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- FONT SIZE CONTROLS -->
+<div class="font-controls" role="group" aria-label="Controles de tamaño de texto">
+  <button class="font-btn" id="fontIncrease" title="Aumentar tamaño de texto" aria-label="Aumentar fuente">A+</button>
+  <button class="font-btn" id="fontDecrease" title="Reducir tamaño de texto" aria-label="Reducir fuente">A−</button>
+</div>
+
+<script>
+const html = document.documentElement;
+const sidebar = document.getElementById('sidebar');
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+const mainContent = document.getElementById('mainContent');
+const progressBar = document.getElementById('progressBar');
+const progressCounter = document.getElementById('progressCounter');
+const fontIncrease = document.getElementById('fontIncrease');
+const fontDecrease = document.getElementById('fontDecrease');
+
+let currentTheme = 'dark';
+let fontSize = 16;
+const MIN_FONT = 12, MAX_FONT = 22;
+
+// Theme toggle
+themeToggle.addEventListener('click', () => {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', currentTheme);
+  if (currentTheme === 'light') {
+    themeIcon.textContent = '🌙'; themeLabel.textContent = 'Oscuro';
+  } else {
+    themeIcon.textContent = '☀️'; themeLabel.textContent = 'Claro';
+  }
+});
+
+// Sidebar toggle
+function toggleSidebar() {
+  const isMobile = window.innerWidth <= 768;
+  if (isMobile) {
+    sidebar.classList.toggle('open');
+    sidebarOverlay.classList.toggle('visible');
+  } else {
+    sidebar.classList.toggle('collapsed');
+    mainContent.classList.toggle('expanded');
+  }
+}
+hamburgerBtn.addEventListener('click', toggleSidebar);
+sidebarOverlay.addEventListener('click', toggleSidebar);
+
+// Scroll to section
+window.scrollToSection = function(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  const parentView = section.closest('.view');
+  if (parentView && !parentView.classList.contains('active')) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    parentView.classList.add('active');
+  }
+  
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  if (window.innerWidth <= 768) {
+    sidebar.classList.remove('open');
+    sidebarOverlay.classList.remove('visible');
+  }
+};
+
+// Reading progress
+window.addEventListener('scroll', () => {
+  const activeView = document.querySelector('.view.active');
+  if (!activeView) return;
+
+  const scrollTop = window.scrollY;
+  const viewHeight = activeView.scrollHeight;
+  const windowHeight = window.innerHeight;
+  
+  let pct = 0;
+  if (viewHeight > windowHeight) {
+    const viewTop = activeView.offsetTop;
+    pct = Math.max(0, Math.min(100, ((scrollTop - viewTop) / (viewHeight - windowHeight)) * 100));
+  } else {
+    pct = 100;
+  }
+  
+  progressBar.style.width = pct.toFixed(1) + '%';
+
+  // Actualización de contador de temas basado en scroll
+  const topics = [
+    { id: 'tema1', num: 1 }, { id: 'tema2', num: 2 }, { id: 'tema3', num: 3 },
+    { id: 'tema4', num: 5 }, { id: 'tema5', num: 6 }, { id: 'nivel2', num: 7 },
+    { id: 'arch-clases', num: 12 }, { id: 'arch-interfaces', num: 13 },
+    { id: 'async-bases', num: 17 }, { id: 'eco-zod', num: 21 }
+  ];
+  let current = 1;
+  topics.forEach(t => {
+    const el = document.getElementById(t.id);
+    if (el && el.getBoundingClientRect().top < 120) current = t.num;
+  });
+  progressCounter.textContent = `Tema ${current} / 25`;
+});
+
+// Font size controls
+fontIncrease.addEventListener('click', () => {
+  if (fontSize < MAX_FONT) {
+    fontSize += 2;
+    html.style.fontSize = fontSize + 'px';
+  }
+});
+fontDecrease.addEventListener('click', () => {
+  if (fontSize > MIN_FONT) {
+    fontSize -= 2;
+    html.style.fontSize = fontSize + 'px';
+  }
+});
+
+// Active sidebar item on scroll
+const sidebarItems = document.querySelectorAll('.sidebar-item');
+sidebarItems.forEach(item => {
+  item.addEventListener('click', () => {
+    sidebarItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
